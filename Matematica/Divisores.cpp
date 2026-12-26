@@ -26,7 +26,7 @@ Rango:
 Necesita:
 	- Criba de primos hasta la raiz cuadrada del numero mas grande
 Tener en cuenta:
-	- Si se necesita factorizas el numero como {primo, exponente} usar Factorizar.cpp
+	- Si se necesita factorizar el numero como {primo, exponente} usar Factorizacion.cpp
 */
 
 vll divisores(ll n, vll &primos) {

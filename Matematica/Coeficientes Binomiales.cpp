@@ -36,20 +36,17 @@ Orden:
     - Tiempo y memoria: O(n^2)
 
 Rango:
-    - n >= 1
     - Sin modulo: n hasta 66, despues no entra en ll
     - Con modulo: n hasta 5000 (200 MB). Agregar % MOD a la suma
 */
 
-vector<vector<ll>> binomial(int n) { // O (N^2)
-    vector<vector<ll>> binom(n+1,vector<ll>(n+1));
-    binom[0][0] = binom[1][0] = binom[1][1] = 1;
-    forr(i,2,n+1){ forn(j,i+1) {
-            if(j==0 || j==i) binom[i][j]=1;
-            else binom[i][j] = binom[i-1][j-1] + binom[i-1][j];
-        }
+vector<vll> binomial(int n) {
+    vector<vll> c(n+1, vll(n+1));
+    forn(i, n+1) {
+        c[i][0] = 1;
+        forr(j, 1, i+1) c[i][j] = c[i-1][j-1] + c[i-1][j];
     }
-    return binom;
+    return c;
 }
 
 /*

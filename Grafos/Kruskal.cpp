@@ -70,12 +70,10 @@ struct DSU {
 };
 
 vector<arista> kruskal(int n, vector<arista> &g) {
-    sort(all(g)); DSU dsu(n);
+    sort(all(g)); DSU dsu(n+1);
     vector<arista> mst;
     for(arista e : g) {
-        if(!dsu.same(e.v, e.u)){
-            dsu.unite(e.v, e.u); mst.pb(e);
-        }
+        if(dsu.unite(e.v, e.u)) mst.pb(e);
     }
     return mst;
 }

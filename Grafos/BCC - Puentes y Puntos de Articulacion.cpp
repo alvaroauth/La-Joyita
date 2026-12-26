@@ -61,7 +61,7 @@ struct graph{
 };
 
 struct BCC{
-    int n; graph adj;
+    int n; graph &adj;
     vector<vll> comps;
     vll num, low, art, stk, bridge;
     BCC(graph &_adj): n(_adj.n), adj(_adj){

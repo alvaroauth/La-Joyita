@@ -33,7 +33,6 @@ Tener en cuenta:
     - Para que el nodo tenga un vector usar ll[], no vector<ll> (da tle)
 */
 
-
 typedef long long tipo;
 const tipo NEUT = 0; // REMINDER !!!
 

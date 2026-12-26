@@ -12,6 +12,33 @@ typedef vector<ll> vll;
 #define all(c) (c).begin(),(c).end()
 #define esta(x,c) ((c).find(x) != (c).end())
 
+/*
+BFS: distancia minima desde un nodo a todos los demas, sin pesos
+La distancia es la cantidad de aristas del camino
+
+Uso:
+    - vector<vector<int>> g(n): g[v].pb(u) es la arista v -> u
+    - auto res = BFS(start, n, g);
+    - res[v].d: distancia de start a v
+    - res[v].visto: true si se puede llegar a v
+
+Orden:
+    - Tiempo: O(n + m)
+    - Memoria: O(n)
+
+Rango:
+    - Nodos 0 indexados
+
+Tener en cuenta:
+    - Si no se puede llegar a v, visto = false y d = INF
+    - En grafos no dirigidos, agregar la arista en los dos sentidos
+    - Si las aristas tienen pesos, usar Dijkstra
+    - No guarda el camino, solo las distancias
+
+Ejemplo (no dirigido): 0-1, 0-2, 1-3, y el nodo 4 suelto. Desde 0
+    - d = 0, 1, 1, 2, INF
+*/
+
 const int MAXN = 200005;
 typedef long long tipo;
 tipo INF = (tipo)(1e18+7);

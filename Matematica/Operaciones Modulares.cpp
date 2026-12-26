@@ -14,6 +14,35 @@ typedef vector<ll> vll;
 
 const ll MOD = 1e9+7;
 
+/*
+Operaciones modulares
+Suma, resta, multiplica y divide con MOD. El resultado siempre queda entre 0 y MOD-1
+
+Uso:
+    - suma(a, b), resta(a, b), mul(a, b)
+    - divi(a, b): a / b
+    - be(a, p): a^p
+    - mod(x): deja x entre 0 y MOD-1, aunque sea negativo
+
+Orden:
+    - suma, resta y mul: O(1)
+    - be: O(log p)
+    - divi: O(log MOD)
+
+Rango:
+    - a y b pueden ser negativos
+    - p >= 0
+    - MOD hasta 3e9
+
+Tener en cuenta:
+    - divi solo sirve si MOD es primo y b no es multiplo de MOD
+    - No pegarlo junto con Exponenciacion Binaria: los dos tienen be y no compila
+
+Ejemplo:
+    - resta(3, 5) = 1000000005
+    - divi(10, 2) = 5
+*/
+
 ll mod(ll x) {
     x %= MOD;
     if(x<0) x+=MOD;
