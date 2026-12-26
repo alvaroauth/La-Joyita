@@ -1,0 +1,10 @@
+*
+
+!*/
+
+!*.cpp
+
+!.gitignore
+!*.md
+!*.pdf
+/.vscode
