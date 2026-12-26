@@ -17,6 +17,9 @@ Sumas posibles
 Dado un vector de valores, encuentra todas las sumas que se pueden formar
 Cada valor se usa una sola vez
 
+Uso:
+    - vll s = sumas_posibles(v): las sumas, de menor a mayor y sin repetir
+
 Orden:
     - Tiempo: O(n*x)
     - Memoria: O(x)

@@ -19,6 +19,7 @@ Guarda n/d simplificada y con d > 0, para comparar sin usar decimales
 Uso:
     - frac f(x, y): la fraccion x/y
     - f.n, f.d: numerador y denominador
+    - a + b, a - b, a * b, a / b
     - a == b, a < b
     - Sirve para sort, set y map
 
@@ -29,6 +30,9 @@ Orden:
 Rango:
     - n y d hasta 3e9
     - y distinto de 0
+
+Tener en cuenta:
+    - Al sumar muchas seguidas se puede pasar de ll: 1 + 1/2 + 1/3 + ... falla en 1/44
 
 Ejemplo: frac(6, -8) -> n = -3, d = 4
 */

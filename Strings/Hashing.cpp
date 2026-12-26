@@ -16,12 +16,20 @@ typedef vector<ll> vll;
 Hash de strings
 Si get(a, b) == get(c, d), los substrings son iguales
 
+Uso:
+    - Hash h(s); h.get(l, r)
+    - Hash h; crea uno vacio, sirve para vector<Hash>
+    - Se pueden comparar substrings de dos strings distintos
+
 Orden:
     - Construirlo: O(n)
     - get(a, b): O(1)
 
 Rango:
     - get(l, r): [L, R], 0 indexado
+
+Ejemplo: s = "abcab"
+    - h.get(0, 1) == h.get(3, 4), porque los dos son "ab"
 */
 
 struct Hash {
