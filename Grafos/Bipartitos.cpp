@@ -12,8 +12,39 @@ typedef vector<ll> vll;
 #define all(c) (c).begin(),(c).end()
 #define esta(x,c) ((c).find(x) != (c).end())
 
-// Grafo no dirigido, nodos 0..n-1.
-// Uso: agregar aristas con add(), llamar a colorear() y, si es true, a matching().
+/*
+Bipartitos: grafos que se pueden separar en dos grupos, con todas las aristas entre un grupo y el otro
+Dice si el grafo es bipartito, y arma la mayor cantidad de parejas posible (matching maximo)
+
+Uso:
+    - Bipartito b(n); b.add(u, v) por cada arista (no dirigido)
+    - b.colorear(): true si es bipartito. b.color[u] = grupo de u (0 = izquierda, 1 = derecha)
+    - b.matching(): cantidad maxima de parejas. b.par[u] = pareja de u, -1 si quedo libre
+    - b.vertexCover(): menor grupo de nodos que toca todas las aristas
+    - b.conjuntoIndependiente(): mayor grupo de nodos sin aristas entre ellos
+
+Orden:
+    - colorear, vertexCover, conjuntoIndependiente: O(n + m)
+    - matching: O(m * sqrt(n))
+    - Memoria: O(n + m)
+
+Rango:
+    - Nodos 0 indexados
+    - n = 2e5, m = 3e5: 0.2 s
+
+Tener en cuenta:
+    - Llamar en orden: colorear, matching, y despues vertexCover o conjuntoIndependiente
+    - Si no se llama a colorear, matching devuelve 0. Si colorear da false, no usar el resto
+    - Es bipartito si no tiene ciclos de largo impar
+    - Con dos grupos dados (L personas y R tareas): personas 0..L-1, tareas L..L+R-1
+    - Tamanio de vertexCover = matching, tamanio de conjuntoIndependiente = n - matching
+
+Ejemplo: n = 5, aristas 0-3, 0-4, 1-3, 2-3
+    - colorear = true, color = {0, 0, 0, 1, 1}
+    - matching = 2, con las parejas 0-4 y 1-3
+    - vertexCover = {0, 3}, conjuntoIndependiente = {1, 2, 4}
+*/
+
 struct Bipartito {
     ll n;
     vector<vll> g;
